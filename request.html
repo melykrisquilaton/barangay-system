@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Document - Barangay Assistance System</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="resident.html">Barangay System</a>
+      <div class="d-flex">
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Request Form -->
+  <div class="container my-5">
+    <h3 class="text-center text-primary mb-4">Barangay Document Request</h3>
+
+    <div class="card p-4 shadow rounded-4">
+      <form id="requestForm">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullname" placeholder="Enter your full name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Contact Number</label>
+            <input type="text" class="form-control" id="contact" placeholder="09XXXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Type of Document</label>
+          <select class="form-select" id="documentType" required>
+            <option value="">-- Select Document --</option>
+            <option value="Barangay Clearance">Barangay Clearance</option>
+            <option value="Certificate of Indigency">Certificate of Indigency</option>
+            <option value="Business Permit">Business Permit</option>
+            <option value="Residency Certificate">Residency Certificate</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Purpose</label>
+          <input type="text" class="form-control" id="purpose" placeholder="Enter purpose" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Upload Valid ID (optional)</label>
+          <input type="file" class="form-control" id="idFile" accept="image/*">
+        </div>
+        <div class="d-flex justify-content-between mt-3">
+          <a href="resident.html" class="btn btn-outline-secondary">← Back</a>
+          <button type="submit" class="btn btn-primary">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

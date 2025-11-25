@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Dashboard - Barangay Assistance System</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">Barangay System</a>
+      <div class="d-flex">
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content -->
+  <div class="container my-5">
+    <h3 class="text-center text-primary mb-4">Welcome, Resident!</h3>
+
+    <div class="row text-center">
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm p-4 border-0 rounded-4">
+          <h5 class="fw-bold mb-3">📄 Request Document</h5>
+          <p>Submit a request for barangay documents online.</p>
+          <a href="request.html" class="btn btn-primary">Go</a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm p-4 border-0 rounded-4">
+          <h5 class="fw-bold mb-3">📢 Report an Issue</h5>
+          <p>Report community issues or concerns easily.</p>
+          <a href="report.html" class="btn btn-primary">Go</a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm p-4 border-0 rounded-4">
+          <h5 class="fw-bold mb-3">📊 View Status</h5>
+          <p>Track the progress of your requests and reports.</p>
+          <a href="status.html" class="btn btn-primary">Go</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

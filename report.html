@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Issue - Barangay Assistance System</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="resident.html">Barangay System</a>
+      <div class="d-flex">
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Report Form -->
+  <div class="container my-5">
+    <h3 class="text-center text-primary mb-4">Report a Community Issue</h3>
+
+    <div class="card p-4 shadow rounded-4">
+      <form id="reportForm">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullname" placeholder="Enter your full name" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Contact Number</label>
+            <input type="text" class="form-control" id="contact" placeholder="09XXXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Issue Type</label>
+          <select class="form-select" id="issueType" required>
+            <option value="">-- Select Issue Type --</option>
+            <option value="Garbage Collection">Garbage Collection</option>
+            <option value="Streetlight Problem">Streetlight Problem</option>
+            <option value="Noise Complaint">Noise Complaint</option>
+            <option value="Road Repair">Road Repair</option>
+            <option value="Water Supply Issue">Water Supply Issue</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" id="description" rows="3" placeholder="Describe the issue in detail..." required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Upload Photo (optional)</label>
+          <input type="file" class="form-control" id="photoFile" accept="image/*">
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+          <a href="resident.html" class="btn btn-outline-secondary">← Back</a>
+          <button type="submit" class="btn btn-primary">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Custom JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

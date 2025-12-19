@@ -15,9 +15,6 @@
   <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container-fluid">
       <a class="navbar-brand fw-bold" href="resident.html">Barangay System</a>
-      <div class="d-flex">
-        <button class="btn btn-outline-light btn-sm" id="logoutBtn">Logout</button>
-      </div>
     </div>
   </nav>
 
@@ -61,7 +58,10 @@
           <input type="file" class="form-control" id="photoFile" accept="image/*">
         </div>
         <div class="d-flex justify-content-between mt-4">
-          <a href="resident.html" class="btn btn-outline-secondary">← Back</a>
+          <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='resident.html'">
+            ← Back
+          </button>
+          
           <button type="submit" class="btn btn-primary">Submit Report</button>
         </div>
       </form>
@@ -73,6 +73,7 @@
   <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Custom JS -->
-  <script src="js/main.js"></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module" src="js/handleReport.js"></script>
 </body>
 </html>

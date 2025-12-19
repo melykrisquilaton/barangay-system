@@ -25,13 +25,15 @@
           <label class="form-label">Password</label>
           <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
         </div>
+        
+          <button type="submit" class="btn btn-primary w-100">Login</button>
 
-        <button type="submit" class="btn btn-primary w-100">Login</button>
-        <button id="googleLogin" class="btn btn-danger w-100 mt-3">
-          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" 
-            width="20" class="me-2">
-              Login with Google
-        </button>
+          <button type="button" id="googleLogin" class="btn btn-danger w-100 mt-3">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" 
+              width="20" class="me-2">
+                Login with Google
+          </button>
+          
       </form>
 
       <p class="text-center mt-3 mb-0">Don't have an account? <a href="register.html">Register</a></p>
@@ -43,6 +45,7 @@
   <!-- Supabase JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Custom JS -->
-  <script src="js/main.js"></script>
+  <script type="module" src="js/supabase.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

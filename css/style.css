@@ -28,3 +28,7 @@ body {
 .btn {
   border-radius: 12px;
 }
+
+.btn btn-outline-light btn-sm {
+  color: white;
+}

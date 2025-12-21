@@ -11,7 +11,7 @@ async function protectAdminPage() {
     .from("users")
     .select("role")
     .eq("user_id", user.id)
-    .single();
+    .maybeSingle();
 
   if (!data || data.role !== "admin") {
     alert("Admins only!");
@@ -19,85 +19,6 @@ async function protectAdminPage() {
   }
 }
 protectAdminPage();
-
-// ==============================
-//  EMAIL + PASSWORD LOGIN
-// ==============================
-import { supabase } from './supabase.js'
-
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    try {
-        const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-        });
-
-      if (error) {
-        alert("Login failed: " +  error.message);
-        return;
-      }
-
-      if (!data || !data.user) {
-        alert("Login failed: No user returned");
-        return;
-      }
-
-      const user = data.user;
-      console.log("Login success", user.email);
-
-      // GET ROLE
-      const { data: userData, error: roleError } = await supabase
-        .from("users")
-        .select("role")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-        console.log("ROLE DATA:", userData);
-        console.log("ROLE ERROR:", roleError);
-
-        if (roleError || !userData) {
-        alert("User has no role assigned.");
-        return;
-      }
-
-      if (userData.role === "admin") {
-        window.location.href = "admin.html";
-      } else {
-        window.location.href = "resident.html";
-      }
-
-      } catch (err) {
-          console.error(err);
-          alert('Network or server error. Please try again.');
-        }
-  });
-} 
-
-// ==============================
-//  GOOGLE LOGIN
-// ==============================
-const googleBtn = document.getElementById("googleLogin");
-
-if (googleBtn) {
-  googleBtn.addEventListener("click", async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin + "/resident.html",
-      }
-    });
-
-    if (error) alert("Google login failed: " + error.message);
-  });
-}
 
 // ==============================
 //  AUTO INSERT GOOGLE USER

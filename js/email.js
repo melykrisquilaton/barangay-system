@@ -1,16 +1,24 @@
-import emailjs from "https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js";
+// EmailJS is loaded globally
+const emailjs = window.emailjs;
 
-emailjs.init("4Kdbri2wc1BD782hZ"); // EmailJS PUBLIC KEY
+if (emailjs) {
+  emailjs.init("4Kdbri2wc1BD782hZ"); // EmailJS PUBLIC KEY
+}
 
-export function sendEmail(toEmail, name, type, status) {
+export async function sendEmail(to_email, fullname, type, status) {
+  if (!emailjs) {
+    throw new Error("EmailJS not loaded");
+  }
+
   return emailjs.send(
     "service_ane970e",
-    "template_edo2ac2",
+    "template_6u3zwji",
     {
-      to_email: toEmail,
-      fullname: name,
-      request_type: type,
+      to_email: to_email,
+      fullname: fullname,
+      type: type,
       status: status,
-    }
+    },
+    "4Kdbri2wc1BD782hZ"
   );
 }

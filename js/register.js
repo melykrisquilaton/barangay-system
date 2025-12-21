@@ -26,7 +26,7 @@ if (registerForm) {
       ]);
     }
 
-    alert("Registration successful! Check your email for confirmation.");
+    alert("Registration successful!");
     window.location.href = "index.html";
   });
 }

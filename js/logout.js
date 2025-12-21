@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (error) {
         console.error("Logout failed: "+ error.message);
-        return;
+        // Still logout locally
       }
 
       localStorage.clear();
